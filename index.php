@@ -7,18 +7,23 @@ abstract class Database implements Sql{
 
     abstract public function createTable();
 
-    abstract public function 
+    abstract public function readDatabase();
 
+    abstract public function updateDatabase();
+
+    abstract public function deleteDatabse($id);
 }
 
 interface Sql{
-    public function findAll();
-    public function find();
-    public function readOne();
-    public function readFirstTen();
+    public function findAll($id);
+    public function find($id);
+    public function readOne($id);
+    public function readFirstTen($id);
 }
 
 class Mysqldb extends Database{
     public $database;
+
+    public function tryToConnect():
 }
 ?>
