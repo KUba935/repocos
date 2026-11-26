@@ -1,6 +1,13 @@
 <?php
 abstract class Database implements Sql{
 
+    protected $connection;
+
+public function connect(){
+    $this->connection = mysqli_connect("localhost", "root", "xd")
+    return $this->connection;
+}
+
     abstract public function tryToConnect();
 
     abstract public function createDatabase();
@@ -24,6 +31,30 @@ interface Sql{
 class Mysqldb extends Database{
     public $database;
 
-    public function tryToConnect():
+    public function createDatabase(){
+        $name
+
+        return mysqli_query($this->connection, $name)
+    }
+
+    public function createaTable(){
+
+    }
+
+    public function readDatabase(){
+
+    }
+
+    public function updateDatabase(){
+
+    }
+
+    public function deleteDatabase(){
+
+    }
+
+    public function findAll($table){
+        
+    }
 }
 ?>
