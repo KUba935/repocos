@@ -4,21 +4,18 @@ abstract class Database implements Sql{
     protected $connection;
 
 public function connect(){
-    $this->connection = mysqli_connect("localhost", "root", "xd")
+    $this->connection = mysqli_connect("localhost", "root", "xd");
     return $this->connection;
 }
+    abstract public function createDatabase($name);
 
-    abstract public function tryToConnect();
+    abstract public function createTable($sql);
 
-    abstract public function createDatabase();
+    abstract public function readTable($table);
 
-    abstract public function createTable();
+    abstract public function updateTable($sql, $id);
 
-    abstract public function readDatabase();
-
-    abstract public function updateDatabase();
-
-    abstract public function deleteDatabse($id);
+    abstract public function deleteTable($id);
 }
 
 interface Sql{
@@ -28,32 +25,25 @@ interface Sql{
     public function readFirstTen($id);
 }
 
-class Mysqldb extends Database{
-    public $database;
+class Mysqldb extends Database implements Sql{
 
-    public function createDatabase(){
-        $name
-
-        return mysqli_query($this->connection, $name)
+    public function createDatabase($name){
+        return mysqli_query($this->connection, "CREATE DATABASE IF NOT EXISTS $name");
     }
 
-    public function createaTable(){
-
+    public function createTable($sql){
+        return mysqli_query($this->connection, $sql);
     }
 
-    public function readDatabase(){
-
+    public function readTable($table){
+        return mysqli_query($this->connection, "SELECT * FROM $table");
     }
 
-    public function updateDatabase(){
-
+    public function updateTable($sql, $id){
+        $xd = mysqli_query($this->connection, $sql);
     }
 
-    public function deleteDatabase(){
-
-    }
-
-    public function findAll($table){
+    public function findAll($table, $id){
         
     }
 }
